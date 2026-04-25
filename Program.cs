@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using WebApiDemo.Modelo;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,11 +24,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
+{
     app.MapOpenApi();
-    app.MapScalarApiReference(); // Accedes vía /scalar/v1
+    app.MapScalarApiReference();                   // Accedes vía /scalar/v1
 
-
+}
 app.UseAuthorization();
 
 app.MapControllers();
